@@ -29,14 +29,14 @@ export default async function Users() {
       </section>
       <section className="card">
         <div className="scroll">
-          <table>
+          <table className="stackable">
             <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td>{u.name}</td><td>{u.email}</td>
-                  <td>{u.role === 'admin' ? 'Admin' : 'Finance officer'}</td>
-                  <td>{u.is_active ? 'Active' : 'Inactive'}</td>
+                  <td data-label="Name">{u.name}</td><td data-label="Email">{u.email}</td>
+                  <td data-label="Role">{u.role === 'admin' ? 'Admin' : 'Finance officer'}</td>
+                  <td data-label="Status">{u.is_active ? 'Active' : 'Inactive'}</td>
                   <td>
                     {u.id !== me.id && (
                       <ActionForm action={setUserActive} submit={u.is_active ? 'Deactivate' : 'Activate'} className="inline">

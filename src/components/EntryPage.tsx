@@ -47,18 +47,18 @@ export async function EntryPage({
           <p className="muted">Nothing recorded between {from} and {to}.</p>
         ) : (
           <div className="scroll">
-            <table>
+            <table className="stackable">
               <thead>
                 <tr><th>Date</th><th>Type</th><th>Description</th><th className="num">Amount</th><th>By</th>{isAdmin && <th></th>}</tr>
               </thead>
               <tbody>
                 {entries.map((e) => (
                   <tr key={e.id} className={e.status === 'void' ? 'void' : ''}>
-                    <td>{e.entry_date}</td>
-                    <td>{e.type}</td>
-                    <td>{e.description}{e.status === 'void' && <em> (voided: {e.void_reason})</em>}</td>
-                    <td className="num">{fmt(e.amount)}</td>
-                    <td>{e.by_name}</td>
+                    <td data-label="Date">{e.entry_date}</td>
+                    <td data-label="Type">{e.type}</td>
+                    <td data-label="Description">{e.description}{e.status === 'void' && <em> (voided: {e.void_reason})</em>}</td>
+                    <td className="num" data-label="Amount">{fmt(e.amount)}</td>
+                    <td data-label="Recorded by">{e.by_name}</td>
                     {isAdmin && (
                       <td>
                         {e.status === 'active' && (

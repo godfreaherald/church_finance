@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { InstallPrompt } from '@/components/InstallPrompt';
+import { Nav } from '@/components/Nav';
 import type { ReactNode } from 'react';
 import { requireUser } from '@/lib/auth';
 import { getSettings } from '@/lib/queries';
@@ -12,18 +13,14 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <>
       <header className="top">
         <strong>{church_name}</strong>
-        <nav>
-          <Link href="/">Dashboard</Link>
-          <Link href="/collections">Tithes and offerings</Link>
-          <Link href="/expenses">Expenses</Link>
-          {admin && <Link href="/reports">Reports</Link>}
-          {admin && <Link href="/admin/config">Settings</Link>}
-          {admin && <Link href="/admin/users">Users</Link>}
-        </nav>
-        <form action={logout} className="who">
-          <span>{user.name} ({admin ? 'admin' : 'finance officer'})</span>
+        <Nav admin={admin} />
+        <div className="who">
+          <InstallPrompt />
+          <span className="who-name">{user.name} ({admin ? 'admin' : 'finance officer'})</span>
+          <form action={logout}>
           <button className="btn alt">Sign out</button>
-        </form>
+          </form>
+        </div>
       </header>
       <main className="page">{children}</main>
     </>

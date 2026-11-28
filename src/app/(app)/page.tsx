@@ -28,13 +28,13 @@ export default async function Dashboard() {
           <p className="muted">No entries yet. Start by recording a collection.</p>
         ) : (
           <div className="scroll">
-            <table>
+            <table className="stackable">
               <thead><tr><th>Date</th><th></th><th>Type</th><th>Description</th><th className="num">Amount</th></tr></thead>
               <tbody>
                 {recent.map((r, i) => (
                   <tr key={i}>
-                    <td>{r.d}</td><td>{r.kind}</td><td>{r.type}</td><td>{r.description}</td>
-                    <td className={`num ${r.kind === 'Expense' ? 'neg' : ''}`}>{r.kind === 'Expense' ? '-' : ''}{fmt(r.amount)}</td>
+                    <td data-label="Date">{r.d}</td><td data-label="Kind">{r.kind}</td><td data-label="Type">{r.type}</td><td data-label="Description">{r.description}</td>
+                    <td data-label="Amount" className={`num ${r.kind === 'Expense' ? 'neg' : ''}`}>{r.kind === 'Expense' ? '-' : ''}{fmt(r.amount)}</td>
                   </tr>
                 ))}
               </tbody>
